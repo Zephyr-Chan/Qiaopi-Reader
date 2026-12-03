@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>侨批智能分析平台 - 传承侨乡记忆，连接历史与未来</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 配置Tailwind -->
+    <script src="js/tailwind-config.js"></script>
+    
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light bg-texture text-dark">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-primary/95 text-white shadow-lg backdrop-blur-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-envelope-o text-accent text-2xl" aria-hidden="true"></i>
+                    <span class="text-xl font-serif font-bold">侨批智能分析平台</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-accent transition-colors duration-200">首页</a>
+                    <a href="#features" class="hover:text-accent transition-colors duration-200">功能</a>
+                    <a href="#demo" class="hover:text-accent transition-colors duration-200">演示</a>
+                    <a href="#database" class="hover:text-accent transition-colors duration-200">侨批库</a>
+                    <a href="#community" class="hover:text-accent transition-colors duration-200">社区交流</a>
+                    <a href="#research" class="hover:text-accent transition-colors duration-200">研究资源</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- 通知图标 -->
+                    <div class="relative hidden md:block">
+                        <button class="text-white hover:text-accent transition-colors duration-200 relative">
+                            <i class="fa fa-bell text-xl" aria-hidden="true"></i>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-xs flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <button class="hidden md:block px-4 py-2 rounded bg-accent text-primary font-medium hover:bg-accent/80 transition-colors duration-200">
+                        登录 / 注册
+                    </button>
+                    <!-- 移动端菜单按钮 -->
+                    <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+                        <i class="fa fa-bars text-xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary/95 shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block py-2 hover:text-accent transition-colors duration-200">首页</a>
+                <a href="#features" class="block py-2 hover:text-accent transition-colors duration-200">功能</a>
+                <a href="#demo" class="block py-2 hover:text-accent transition-colors duration-200">演示</a>
+                <a href="#database" class="block py-2 hover:text-accent transition-colors duration-200">侨批库</a>
+                <a href="#community" class="block py-2 hover:text-accent transition-colors duration-200">社区交流</a>
+                <a href="#research" class="block py-2 hover:text-accent transition-colors duration-200">研究资源</a>
+                <div class="flex items-center justify-between py-2">
+                    <a href="#" class="hover:text-accent transition-colors duration-200 flex items-center">
+                        <i class="fa fa-bell mr-2" aria-hidden="true"></i> 通知
+                        <span class="ml-1 w-4 h-4 bg-red-500 rounded-full text-xs flex items-center justify-center">3</span>
+                    </a>
+                </div>
+                <button class="w-full px-4 py-2 rounded bg-accent text-primary font-medium hover:bg-accent/80 transition-colors duration-200">
+                    登录 / 注册
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 英雄区 -->
+        <section id="home" class="relative py-20 md:py-32 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/70 z-10"></div>
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://picsum.photos/id/106/1920/1080'); filter: grayscale(30%);"></div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+                <div class="max-w-3xl">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-serif font-bold text-white leading-tight text-shadow mb-6">
+                        数字化传承<br>侨批文化遗产
+                    </h1>
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-2xl">
+                        利用先进的人工智能技术，批量识别、翻译和解读侨批文献，
+                        让珍贵的侨乡记忆得以保存、传播和研究。加入我们的社区，一起探索历史。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#demo" class="px-8 py-3 bg-accent text-primary font-medium rounded-lg hover:bg-accent/90 transition-all duration-300 shadow-lg hover:shadow-xl text-center pulse-animation">
+                            开始使用 <i class="fa fa-arrow-right ml-2" aria-hidden="true"></i>
+                        </a>
+                        <a href="#features" class="px-8 py-3 bg-white/10 backdrop-blur-sm text-white border border-white/30 font-medium rounded-lg hover:bg-white/20 transition-all duration-300 text-center">
+                            了解更多 <i class="fa fa-info-circle ml-2" aria-hidden="true"></i>
+                        </a
+                    </div>
+                    
+                    <!-- 用户统计 -->
+                    <div class="flex flex-wrap gap-6 mt-12">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
+                                <i class="fa fa-users text-accent" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold">3,200+</div>
+                                <div class="text-sm text-white/80">活跃用户</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
+                                <i class="fa fa-comments text-accent" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold">8,500+</div>
+                                <div class="text-sm text-white/80">社区讨论</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
+                                <i class="fa fa-bookmark text-accent" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold">15,300+</div>
+                                <div class="text-sm text-white/80">收藏内容</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-light to-transparent"></div>
+        </section>
+
+        <!-- 平台数据概览 -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div class="p-6 hover-lift bg-light rounded-lg">
+                        <div class="text-primary text-3xl mb-2"><i class="fa fa-file-text-o" aria-hidden="true"></i></div>
+                        <h3 class="text-2xl font-bold mb-1">12,500+</h3>
+                        <p class="text-gray-600">数字化侨批</p>
+                    </div>
+                    <div class="p-6 hover-lift bg-light rounded-lg">
+                        <div class="text-primary text-3xl mb-2"><i class="fa fa-language" aria-hidden="true"></i></div>
+                        <h3 class="text-2xl font-bold mb-1">8+</h3>
+                        <p class="text-gray-600">方言识别</p>
+                    </div>
+                    <div class="p-6 hover-lift bg-light rounded-lg">
+                        <div class="text-primary text-3xl mb-2"><i class="fa fa-users" aria-hidden="true"></i></div>
+                        <h3 class="text-2xl font-bold mb-1">3,200+</h3>
+                        <p class="text-gray-600">注册用户</p>
+                    </div>
+                    <div class="p-6 hover-lift bg-light rounded-lg">
+                        <div class="text-primary text-3xl mb-2"><i class="fa fa-university" aria-hidden="true"></i></div>
+                        <h3 class="text-2xl font-bold mb-1">28+</h3>
+                        <p class="text-gray-600">合作机构</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心功能 -->
+        <section id="features" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">核心功能</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        我们的平台整合了先进的人工智能技术，为侨批的数字化、解读和研究提供全方位支持
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 功能卡片1：智能识别 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/24/600/400" alt="侨批照片智能识别" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                                智能识别
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">手写体批量识别</h3>
+                            <p class="text-gray-600 mb-4">
+                                专门训练的AI模型可精准识别不同时期、不同地域的侨批手写体，支持模糊、破损文本的修复与识别。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    支持多种手写风格
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    自动断句与分段
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    批量处理功能
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能卡片2：翻译标注 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/20/600/400" alt="侨批内容翻译与标注" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                                翻译标注
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">方言俚语智能翻译</h3>
+                            <p class="text-gray-600 mb-4">
+                                精准识别侨批中的方言、俚语和特定时期的表达方式，提供现代汉语翻译与详细注释。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    多地方言识别
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    俚语文化解释
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    术语对照表
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能卡片3：智能检索 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://qiaopi.oss-cn-guangzhou.aliyuncs.com/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20%282%29/%E4%B8%BB%E9%A1%B5%E5%9B%BE%E7%89%87/PixPin_2026-03-20_07-56-51.png" alt="侨批智能检索系统" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                                智能检索
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">按照年份精准检索</h3>
+                            <p class="text-gray-600 mb-4">
+                                支持按时间、地点、等多维度检索，快速找到相关侨批文献。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    全文语义检索
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    多条件组合查询
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    相似文献推荐
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能卡片4：AI分析 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/180/600/400" alt="侨批AI深度分析" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                                AI分析
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">历史背景深度解析</h3>
+                            <p class="text-gray-600 mb-4">
+                                结合历史数据库，AI自动分析侨批内容背后的社会文化背景，解读其历史意义。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    历史事件关联
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    社会文化解读
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    人物关系分析
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能卡片5：多媒体演绎 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/96/600/400" alt="侨批内容多媒体演绎" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                                多媒体演绎
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">内容情景化呈现</h3>
+                            <p class="text-gray-600 mb-4">
+                                将侨批内容转化为语音朗读（模拟当时口音），生成情景动画，还原历史场景。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    方言语音合成
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    情景动画生成
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    历史场景还原
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能卡片6：社区互动 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift border-2 border-accent">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/237/600/400" alt="社区互动功能" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-accent/20 text-primary rounded-full text-sm font-medium mb-4">
+                                社区互动
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">用户交流与协作</h3>
+                            <p class="text-gray-600 mb-4">
+                                支持用户对侨批内容进行评论、讨论、标注和分享，形成研究社区，共同推进侨批研究。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    评论与讨论区
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    个人收藏与笔记
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <i class="fa fa-check text-green-500 mr-2" aria-hidden="true"></i>
+                                    研究成果分享
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用流程 -->
+        <section class="py-20 bg-primary text-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold mb-4">简单四步，开启侨批数字化之旅</h2>
+                    <p class="text-white/80 max-w-3xl mx-auto text-lg">
+                        我们简化了侨批处理流程，让您轻松完成从图像到深度分析的全过程
+                    </p>
+                </div>
+                
+                <div class="relative">
+                    <!-- 连接线 -->
+                    <div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-accent/30 -translate-y-1/2 z-0"></div>
+                    
+                    <div class="grid md:grid-cols-4 gap-8 relative z-10">
+                        <!-- 步骤1 -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center hover-lift">
+                            <div class="w-16 h-16 bg-accent text-primary rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                                1
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">上传侨批图像</h3>
+                            <p class="text-white/80">
+                                支持批量上传侨批照片，系统自动优化图像质量，提高识别准确率
+                            </p>
+                        </div>
+                        
+                        <!-- 步骤2 -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center hover-lift">
+                            <div class="w-16 h-16 bg-accent text-primary rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                                2
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">智能识别文字</h3>
+                            <p class="text-white/80">
+                                AI模型自动识别手写内容，生成可编辑文本，支持人工校对修正
+                            </p>
+                        </div>
+                        
+                        <!-- 步骤3 -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center hover-lift">
+                            <div class="w-16 h-16 bg-accent text-primary rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                                3
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">翻译与标注</h3>
+                            <p class="text-white/80">
+                                自动翻译方言俚语，标注历史背景，生成规范化文本与注释
+                            </p>
+                        </div>
+                        
+                        <!-- 步骤4 -->
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center hover-lift">
+                            <div class="w-16 h-16 bg-accent text-primary rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                                4
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">分享与讨论</h3>
+                            <p class="text-white/80">
+                                将您的发现分享到社区，参与讨论，获取其他研究者的见解与反馈
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 演示区域 -->
+        <section id="demo" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">功能演示</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        体验侨批智能分析平台的核心功能，感受AI技术为侨批研究带来的变革
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="grid md:grid-cols-2">
+                        <!-- 左侧：侨批原图 -->
+                        <div class="p-6 border-b md:border-b-0 md:border-r border-gray-200">
+                            <h3 class="text-xl font-bold mb-4 flex items-center">
+                                <i class="fa fa-image text-primary mr-2" aria-hidden="true"></i>
+                                侨批原图
+                            </h3>
+                            <div id="image-preview" class="bg-gray-100 rounded-lg p-4 flex items-center justify-center h-96">
+                                <div id="upload-placeholder" class="text-center text-gray-400">
+                                    <i class="fa fa-cloud-upload text-5xl mb-3" aria-hidden="true"></i>
+                                    <p>点击下方按钮上传侨批图片</p>
+                                    <p class="text-sm mt-1">支持 JPG、PNG 格式，最大 10MB</p>
+                                </div>
+                                <img id="preview-img" src="" alt="侨批图像预览" class="max-h-full max-w-full object-contain rounded shadow-md hidden">
+                            </div>
+                            <div class="mt-4 flex justify-center space-x-3">
+                                <input type="file" id="file-input" accept="image/jpeg,image/png" class="hidden">
+                                <button id="upload-btn" class="px-4 py-2 bg-primary text-white rounded hover:bg-primary/90 transition-colors duration-200">
+                                    <i class="fa fa-upload mr-2" aria-hidden="true"></i>上传新侨批
+                                </button>
+                                <button class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition-colors duration-200">
+                                    <i class="fa fa-bookmark-o mr-2" aria-hidden="true"></i>收藏
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 右侧：处理结果 -->
+                        <div class="p-6">
+                            <div class="flex border-b border-gray-200 pb-4 mb-4 overflow-x-auto">
+                                <button id="tab-ocr" class="tab-btn px-4 py-2 text-primary font-medium border-b-2 border-primary whitespace-nowrap" data-tab="panel-ocr">识别结果</button>
+                                <button id="tab-translate" class="tab-btn px-4 py-2 text-gray-500 hover:text-primary transition-colors duration-200 whitespace-nowrap" data-tab="panel-translate">翻译内容</button>
+                                <button id="tab-history" class="tab-btn px-4 py-2 text-gray-500 hover:text-primary transition-colors duration-200 whitespace-nowrap" data-tab="panel-history">历史分析</button>
+                                <button id="tab-media" class="tab-btn px-4 py-2 text-gray-500 hover:text-primary transition-colors duration-200 whitespace-nowrap" data-tab="panel-media">多媒体演绎</button>
+                                <button class="px-4 py-2 text-gray-500 hover:text-primary transition-colors duration-200 whitespace-nowrap">社区讨论</button>
+                            </div>
+
+                            <!-- ===== Tab 面板：识别结果 ===== -->
+                            <div id="panel-ocr" class="tab-panel h-80 overflow-y-auto pr-2 text-gray-700 leading-relaxed">
+                                <!-- 初始提示 -->
+                                <div id="result-placeholder" class="flex flex-col items-center justify-center h-full text-gray-400">
+                                    <i class="fa fa-file-text-o text-5xl mb-3" aria-hidden="true"></i>
+                                    <p>请先上传侨批图片</p>
+                                    <p class="text-sm mt-1">识别结果将在此处显示</p>
+                                </div>
+
+                                <!-- 加载动画 -->
+                                <div id="loading-spinner" class="hidden flex flex-col items-center justify-center h-full">
+                                    <i class="fa fa-spinner fa-spin text-4xl text-primary mb-3" aria-hidden="true"></i>
+                                    <p class="text-primary font-medium">正在识别中，请稍候...</p>
+                                </div>
+
+                                <!-- OCR 识别结果 -->
+                                <div id="ocr-result" class="hidden">
+                                    <h4 class="font-bold mb-3 text-primary"><i class="fa fa-file-text mr-2" aria-hidden="true"></i>原始识别文本（繁体）</h4>
+                                    <div id="original-text" class="mb-6 p-3 bg-gray-50 rounded-lg whitespace-pre-wrap"></div>
+
+                                    <h4 class="font-bold mb-3 text-primary"><i class="fa fa-exchange mr-2" aria-hidden="true"></i>简体转换结果</h4>
+                                    <div id="converted-text" class="p-3 bg-yellow-50 rounded-lg whitespace-pre-wrap"></div>
+                                </div>
+
+                                <!-- 错误提示 -->
+                                <div id="error-msg" class="hidden flex flex-col items-center justify-center h-full text-red-500">
+                                    <i class="fa fa-exclamation-triangle text-4xl mb-3" aria-hidden="true"></i>
+                                    <p id="error-text">识别失败</p>
+                                </div>
+                            </div>
+
+                            <!-- ===== Tab 面板：翻译内容 ===== -->
+                            <div id="panel-translate" class="tab-panel hidden h-80 overflow-y-auto pr-2 text-gray-700 leading-relaxed">
+                                <div id="translate-placeholder" class="flex flex-col items-center justify-center h-full text-gray-400">
+                                    <i class="fa fa-language text-5xl mb-3" aria-hidden="true"></i>
+                                    <p>请先上传侨批并完成识别</p>
+                                    <p class="text-sm mt-1">识别完成后点击此标签获取白话文翻译</p>
+                                </div>
+                                <div id="translate-loading" class="hidden flex flex-col items-center justify-center h-full">
+                                    <i class="fa fa-spinner fa-spin text-4xl text-primary mb-3" aria-hidden="true"></i>
+                                    <p class="text-primary font-medium">DeepSeek 正在翻译中，请稍候...</p>
+                                </div>
+                                <div id="translate-result" class="hidden whitespace-pre-wrap p-3 bg-blue-50 rounded-lg"></div>
+                                <div id="translate-error" class="hidden flex flex-col items-center justify-center h-full text-red-500">
+                                    <i class="fa fa-exclamation-triangle text-4xl mb-3" aria-hidden="true"></i>
+                                    <p id="translate-error-text">翻译失败</p>
+                                </div>
+                            </div>
+
+                            <!-- ===== Tab 面板：历史分析 ===== -->
+                            <div id="panel-history" class="tab-panel hidden h-80 overflow-y-auto pr-2 text-gray-700 leading-relaxed">
+                                <div id="history-placeholder" class="flex flex-col items-center justify-center h-full text-gray-400">
+                                    <i class="fa fa-history text-5xl mb-3" aria-hidden="true"></i>
+                                    <p>请先上传侨批并完成识别</p>
+                                    <p class="text-sm mt-1">识别完成后点击此标签获取历史分析</p>
+                                </div>
+                                <div id="history-loading" class="hidden flex flex-col items-center justify-center h-full">
+                                    <i class="fa fa-spinner fa-spin text-4xl text-primary mb-3" aria-hidden="true"></i>
+                                    <p class="text-primary font-medium">DeepSeek 正在分析历史背景，请稍候...</p>
+                                </div>
+                                <div id="history-result" class="hidden whitespace-pre-wrap p-3 bg-green-50 rounded-lg"></div>
+                                <div id="history-error" class="hidden flex flex-col items-center justify-center h-full text-red-500">
+                                    <i class="fa fa-exclamation-triangle text-4xl mb-3" aria-hidden="true"></i>
+                                    <p id="history-error-text">分析失败</p>
+                                </div>
+                            </div>
+
+                            <!-- ===== Tab 面板：多媒体演绎 ===== -->
+                            <div id="panel-media" class="tab-panel hidden h-80 overflow-y-auto pr-2 text-gray-700 leading-relaxed">
+                                <div class="p-3 bg-purple-50 rounded-lg">
+                                    <h4 class="font-bold text-primary mb-2">
+                                        <i class="fa fa-play-circle mr-2" aria-hidden="true"></i>侨批主题视频演绎
+                                    </h4>
+                                    <p class="text-sm text-gray-600 mb-3">
+                                        由于当前版本暂未接入 AI 视频生成，先接入精选讲解视频用于演示。
+                                    </p>
+                                    <div class="relative w-full rounded-lg overflow-hidden border border-gray-200" style="padding-top:56.25%;">
+                                        <iframe
+                                            class="absolute top-0 left-0 w-full h-full"
+                                            src="https://player.bilibili.com/player.html?bvid=BV1Y1oKYdErZ&page=1&t=23"
+                                            scrolling="no"
+                                            frameborder="0"
+                                            allowfullscreen="true"
+                                            title="侨批多媒体演绎视频">
+                                        </iframe>
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between gap-2">
+                                        <span class="text-xs text-gray-500">若嵌入播放器不可用，请点击右侧按钮在新页面观看。</span>
+                                        <a href="https://www.bilibili.com/video/BV1Y1oKYdErZ?t=23.4" target="_blank" rel="noopener noreferrer"
+                                           class="px-3 py-2 bg-primary text-white rounded hover:bg-primary/90 transition-colors duration-200 whitespace-nowrap">
+                                            <i class="fa fa-external-link mr-1" aria-hidden="true"></i>打开 B 站视频
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 flex justify-between">
+                                <button class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition-colors duration-200">
+                                    <i class="fa fa-edit mr-2" aria-hidden="true"></i>编辑文本
+                                </button>
+                                <button class="px-4 py-2 bg-primary text-white rounded hover:bg-primary/90 transition-colors duration-200">
+                                    <i class="fa fa-comments mr-2" aria-hidden="true"></i>查看讨论 (12)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 侨批库概览 -->
+        <section id="database" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">侨批数据库</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        我们已建立庞大的侨批数字档案库，涵盖不同时期、不同地区的珍贵侨批文献
+                    </p>
+                </div>
+                
+                <!-- 检索区域 -->
+                <div class="bg-white p-6 rounded-xl shadow-md mb-10">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <!-- <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">关键词搜索</label>
+                            <div class="relative">
+                                <input type="text" placeholder="输入侨批内容关键词、人物、地点等" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200">
+                                <button class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-primary">
+                                    <i class="fa fa-search text-lg" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div> -->
+                        <div class="w-full md:w-48">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">时间范围</label>
+                            <select id="qiaopi-year-range" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200">
+                                <option value="">请选择年代</option>
+                                <option value="1910-1919">1910-1919</option>
+                                <option value="1920-1929">1920-1929</option>
+                                <option value="1930-1939">1930-1939</option>
+                                <option value="1940-1949">1940-1949</option>
+                                <option value="1950-1959">1950-1959</option>
+                                <option value="1960-1969">1960-1969</option>
+                                <option value="1970-1979">1970-1979</option>
+                            </select>
+                        </div>
+                        <div class="w-full md:w-48">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">来源地区</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200">
+                                <option>全部地区</option>
+                                <option>福建</option>
+                                <option>广东</option>
+                                <option>海南</option>
+                                <option>其他地区</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button id="qiaopi-search-btn" class="w-full md:w-auto px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors duration-200">
+                                检索
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 数据可视化 -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-4">侨批时间分布</h3>
+                        <div class="h-64">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-4">侨批来源地区分布</h3>
+                        <div class="h-64">
+                            <canvas id="regionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 侨批列表 -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 侨批项1 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://picsum.photos/id/26/600/400" alt="1925年福建侨批" class="w-full h-full object-cover">
+                            <button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-600 hover:text-primary transition-colors duration-200">
+                                <i class="fa fa-bookmark-o" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-bold text-lg">1925年福建侨批</h3>
+                                <span class="text-sm bg-primary/10 text-primary px-2 py-1 rounded">民国时期</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                来自马来西亚的华侨寄给福建晋江家人的书信，内容涉及家庭近况与汇款事宜...
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span><i class="fa fa-map-marker mr-1" aria-hidden="true"></i> 福建晋江</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="fa fa-comments mr-1" aria-hidden="true"></i> 8条评论</span>
+                                </div>
+                                <button class="text-primary hover:text-primary/80 transition-colors duration-200">
+                                    查看详情 <i class="fa fa-angle-right ml-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 侨批项2 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://picsum.photos/id/27/600/400" alt="1938年广东侨批" class="w-full h-full object-cover">
+                            <button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-600 hover:text-primary transition-colors duration-200">
+                                <i class="fa fa-bookmark-o" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-bold text-lg">1938年广东侨批</h3>
+                                <span class="text-sm bg-primary/10 text-primary px-2 py-1 rounded">民国时期</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                旅居美国的华侨寄往广东台山的家书，提及抗日战争爆发后的担忧与对家人的牵挂...
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span><i class="fa fa-map-marker mr-1" aria-hidden="true"></i> 广东台山</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="fa fa-comments mr-1" aria-hidden="true"></i> 15条评论</span>
+                                </div>
+                                <button class="text-primary hover:text-primary/80 transition-colors duration-200">
+                                    查看详情 <i class="fa fa-angle-right ml-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 侨批项3 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://picsum.photos/id/28/600/400" alt="1955年海南侨批" class="w-full h-full object-cover">
+                            <button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-600 hover:text-primary transition-colors duration-200">
+                                <i class="fa fa-bookmark-o" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-bold text-lg">1955年海南侨批</h3>
+                                <span class="text-sm bg-primary/10 text-primary px-2 py-1 rounded">新中国时期</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                东南亚华侨寄往海南文昌的侨批，讲述异国生活与对家乡建设的关注...
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span><i class="fa fa-map-marker mr-1" aria-hidden="true"></i> 海南文昌</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="fa fa-comments mr-1" aria-hidden="true"></i> 6条评论</span>
+                                </div>
+                                <button class="text-primary hover:text-primary/80 transition-colors duration-200">
+                                    查看详情 <i class="fa fa-angle-right ml-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10 text-center">
+                    <button class="px-6 py-3 border-2 border-primary text-primary font-medium rounded-lg hover:bg-primary hover:text-white transition-colors duration-300">
+                        浏览更多侨批 <i class="fa fa-arrow-right ml-2" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 社区交流区 -->
+        <section id="community" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">社区交流</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        加入我们的研究社区，与其他侨批爱好者和学者交流心得，共同探索侨批的历史价值
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- 热门讨论 -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold">热门讨论</h3>
+                                <button class="text-primary hover:text-primary/80 transition-colors duration-200 text-sm">
+                                    查看全部 <i class="fa fa-angle-right ml-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- 讨论列表 -->
+                            <div class="space-y-6">
+                                <!-- 讨论项1 -->
+                                <div class="border-b border-gray-100 pb-6">
+                                    <div class="flex items-start">
+                                        <img src="https://picsum.photos/id/64/100/100" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                                        <div class="flex-1">
+                                            <div class="flex justify-between">
+                                                <h4 class="font-bold text-lg mb-1">
+                                                    <a href="#" class="hover:text-primary transition-colors duration-200">
+                                                        从侨批看民国时期的侨乡教育发展
+                                                    </a>
+                                                </h4>
+                                                <span class="text-sm text-gray-500">2小时前</span>
+                                            </div>
+                                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">
+                                                我收集了约200封涉及教育内容的侨批，发现1920-1940年间，华侨对家乡教育的投入显著增加，
+                                                特别是在闽南地区，许多学校都是由华侨捐款兴建的...
+                                            </p>
+                                            <div class="flex items-center text-sm text-gray-500">
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-user mr-1" aria-hidden="true"></i> 张明教授
+                                                </span>
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-comment mr-1" aria-hidden="true"></i> 32条回复
+                                                </span>
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-eye mr-1" aria-hidden="true"></i> 256次浏览
+                                                </span>
+                                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">
+                                                    教育研究
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 讨论项2 -->
+                                <div class="border-b border-gray-100 pb-6">
+                                    <div class="flex items-start">
+                                        <img src="https://picsum.photos/id/65/100/100" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                                        <div class="flex-1">
+                                            <div class="flex justify-between">
+                                                <h4 class="font-bold text-lg mb-1">
+                                                    <a href="#" class="hover:text-primary transition-colors duration-200">
+                                                        侨批中的闽南方言特色词汇收集
+                                                    </a>
+                                                </h4>
+                                                <span class="text-sm text-gray-500">昨天</span>
+                                            </div>
+                                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">
+                                                我在整理泉州地区侨批时，发现了一些很有特色的闽南方言词汇，
+                                                比如"趁食"（谋生）、"新妇"（媳妇）等，大家有收集到其他特色词汇吗？...
+                                            </p>
+                                            <div class="flex items-center text-sm text-gray-500">
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-user mr-1" aria-hidden="true"></i> 李方言
+                                                </span>
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-comment mr-1" aria-hidden="true"></i> 48条回复
+                                                </span>
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-eye mr-1" aria-hidden="true"></i> 372次浏览
+                                                </span>
+                                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">
+                                                    语言研究
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 讨论项3 -->
+                                <div>
+                                    <div class="flex items-start">
+                                        <img src="https://picsum.photos/id/66/100/100" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                                        <div class="flex-1">
+                                            <div class="flex justify-between">
+                                                <h4 class="font-bold text-lg mb-1">
+                                                    <a href="#" class="hover:text-primary transition-colors duration-200">
+                                                        侨批中的汇款金额与当时物价对比研究
+                                                    </a>
+                                                </h4>
+                                                <span class="text-sm text-gray-500">3天前</span>
+                                            </div>
+                                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">
+                                                我想通过侨批中的汇款记录，研究不同年代的货币购买力变化。
+                                                目前收集到的数据显示，1930年代的100银元可以购买约2000斤大米，
+                                                相当于现在多少钱呢？大家有相关资料可以分享吗？...
+                                            </p>
+                                            <div class="flex items-center text-sm text-gray-500">
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-user mr-1" aria-hidden="true"></i> 王经济
+                                                </span>
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-comment mr-1" aria-hidden="true"></i> 27条回复
+                                                </span>
+                                                <span class="flex items-center mr-4">
+                                                    <i class="fa fa-eye mr-1" aria-hidden="true"></i> 412次浏览
+                                                </span>
+                                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">
+                                                    经济研究
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 发起讨论 -->
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h3 class="text-xl font-bold mb-4">发起新讨论</h3>
+                            <form>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">讨论标题</label>
+                                    <input type="text" placeholder="请输入讨论标题" 
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">讨论内容</label>
+                                    <textarea rows="4" placeholder="请详细描述您的发现、问题或观点..." 
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200"></textarea>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">相关侨批</label>
+                                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200">
+                                        <option value="">不关联特定侨批</option>
+                                        <option value="1">1925年福建侨批</option>
+                                        <option value="2">1938年广东侨批</option>
+                                        <option value="3">1955年海南侨批</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">讨论分类</label>
+                                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200">
+                                        <option value="">请选择分类</option>
+                                        <option value="education">教育研究</option>
+                                        <option value="language">语言研究</option>
+                                        <option value="economy">经济研究</option>
+                                        <option value="society">社会文化</option>
+                                        <option value="history">历史事件</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors duration-200">
+                                    发布讨论 <i class="fa fa-paper-plane ml-2" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- 社区侧边栏 -->
+                    <div>
+                        <!-- 活跃用户 -->
+                        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                            <h3 class="text-xl font-bold mb-4">活跃研究者</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/id/91/100/100" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                                    <div class="flex-1">
+                                        <div class="font-medium">陈华侨</div>
+                                        <div class="text-xs text-gray-500">厦门大学历史系</div>
+                                    </div>
+                                    <button class="text-sm text-primary hover:text-primary/80 transition-colors duration-200">
+                                        关注
+                                    </button>
+                                </div>
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/id/92/100/100" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                                    <div class="flex-1">
+                                        <div class="font-medium">林文化</div>
+                                        <div class="text-xs text-gray-500">华侨大学文学院</div>
+                                    </div>
+                                    <button class="text-sm text-primary hover:text-primary/80 transition-colors duration-200">
+                                        关注
+                                    </button>
+                                </div>
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/id/93/100/100" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                                    <div class="flex-1">
+                                        <div class="font-medium">黄历史</div>
+                                        <div class="text-xs text-gray-500">泉州师范学院</div>
+                                    </div>
+                                    <button class="text-sm text-gray-400 cursor-not-allowed">
+                                        已关注
+                                    </button>
+                                </div>
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/id/94/100/100" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                                    <div class="flex-1">
+                                        <div class="font-medium">郑方言</div>
+                                        <div class="text-xs text-gray-500">福建师范大学</div>
+                                    </div>
+                                    <button class="text-sm text-primary hover:text-primary/80 transition-colors duration-200">
+                                        关注
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 text-center text-primary hover:text-primary/80 transition-colors duration-200 text-sm">
+                                查看更多研究者
+                            </button>
+                        </div>
+                        
+                        <!-- 讨论分类 -->
+                        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                            <h3 class="text-xl font-bold mb-4">讨论分类</h3>
+                            <div class="space-y-2">
+                                <a href="#" class="flex items-center justify-between p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                    <span class="flex items-center">
+                                        <i class="fa fa-graduation-cap text-primary mr-2" aria-hidden="true"></i>
+                                        教育研究
+                                    </span>
+                                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">128</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                    <span class="flex items-center">
+                                        <i class="fa fa-language text-primary mr-2" aria-hidden="true"></i>
+                                        语言研究
+                                    </span>
+                                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">95</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                    <span class="flex items-center">
+                                        <i class="fa fa-money text-primary mr-2" aria-hidden="true"></i>
+                                        经济研究
+                                    </span>
+                                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">76</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                    <span class="flex items-center">
+                                        <i class="fa fa-users text-primary mr-2" aria-hidden="true"></i>
+                                        社会文化
+                                    </span>
+                                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">152</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                    <span class="flex items-center">
+                                        <i class="fa fa-history text-primary mr-2" aria-hidden="true"></i>
+                                        历史事件
+                                    </span>
+                                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">103</span>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- 即将举行的活动 -->
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h3 class="text-xl font-bold mb-4">即将举行的活动</h3>
+                            <div class="border-l-4 border-accent pl-4 py-2 mb-4">
+                                <div class="text-sm text-gray-500 mb-1">5月15日 19:00-21:00</div>
+                                <h4 class="font-medium mb-1">线上讲座：侨批中的家族记忆</h4>
+                                <p class="text-xs text-gray-600 mb-2">主讲人：陈华侨 教授</p>
+                                <button class="text-xs bg-primary/10 text-primary px-2 py-1 rounded hover:bg-primary/20 transition-colors duration-200">
+                                    预约参加
+                                </button>
+                            </div>
+                            <div class="border-l-4 border-primary pl-4 py-2">
+                                <div class="text-sm text-gray-500 mb-1">6月3日-5日</div>
+                                <h4 class="font-medium mb-1">2023侨批文化国际研讨会</h4>
+                                <p class="text-xs text-gray-600 mb-2">地点：厦门大学</p>
+                                <button class="text-xs bg-primary/10 text-primary px-2 py-1 rounded hover:bg-primary/20 transition-colors duration-200">
+                                    了解详情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 研究资源 -->
+        <section id="research" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">研究资源与教育</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        为学者和师生提供丰富的侨批研究资源与教育材料，促进侨批文化的传承与研究
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 研究论文 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-48 bg-primary/10 flex items-center justify-center">
+                            <i class="fa fa-book text-primary text-6xl" aria-hidden="true"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">学术研究论文</h3>
+                            <p class="text-gray-600 mb-4">
+                                汇集国内外关于侨批研究的学术论文与专著，为研究人员提供参考。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-file-pdf-o text-red-500 mr-2" aria-hidden="true"></i>
+                                    <span>侨批中的近代华侨经济网络研究</span>
+                                </li>
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-file-pdf-o text-red-500 mr-2" aria-hidden="true"></i>
+                                    <span>闽南侨批的语言特征分析</span>
+                                </li>
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-file-pdf-o text-red-500 mr-2" aria-hidden="true"></i>
+                                    <span>侨批与近代侨乡社会变迁</span>
+                                </li>
+                            </ul>
+                            <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                                查看全部论文 <i class="fa fa-angle-right ml-1" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 教育资源 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift">
+                        <div class="h-48 bg-primary/10 flex items-center justify-center">
+                            <i class="fa fa-graduation-cap text-primary text-6xl" aria-hidden="true"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">教育教学资源</h3>
+                            <p class="text-gray-600 mb-4">
+                                为中小学和大学提供侨批文化教育课程、教案和多媒体教学材料。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-file-powerpoint-o text-orange-500 mr-2" aria-hidden="true"></i>
+                                    <span>侨批文化进校园课件</span>
+                                </li>
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-film text-purple-500 mr-2" aria-hidden="true"></i>
+                                    <span>侨批历史纪录片集</span>
+                                </li>
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-book text-green-500 mr-2" aria-hidden="true"></i>
+                                    <span>侨批故事儿童读物</span>
+                                </li>
+                            </ul>
+                            <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                                获取教育资源 <i class="fa fa-angle-right ml-1" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 互动学习 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-lift border-2 border-accent">
+                        <div class="h-48 bg-primary/10 flex items-center justify-center">
+                            <i class="fa fa-gamepad text-primary text-6xl" aria-hidden="true"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">互动学习模块</h3>
+                            <p class="text-gray-600 mb-4">
+                                通过游戏化方式学习侨批知识，参与在线问答、侨批解读挑战等活动。
+                            </p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-trophy text-yellow-500 mr-2" aria-hidden="true"></i>
+                                    <span>侨批知识问答竞赛</span>
+                                </li>
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-puzzle-piece text-blue-500 mr-2" aria-hidden="true"></i>
+                                    <span>侨批年代鉴定挑战</span>
+                                </li>
+                                <li class="flex items-center text-sm">
+                                    <i class="fa fa-users text-green-500 mr-2" aria-hidden="true"></i>
+                                    <span>线上侨批解读工作坊</span>
+                                </li>
+                            </ul>
+                            <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                                参与互动学习 <i class="fa fa-angle-right ml-1" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 合作与支持 -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">合作与支持</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        本平台得到多家学术机构、文化单位和研究中心的支持，共同推动侨批文化的传承与研究
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center justify-items-center">
+                    <div class="grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
+                        <div class="w-32 h-16 bg-gray-200 rounded flex items-center justify-center">
+                            <span class="text-gray-600 font-bold">大学A</span>
+                        </div>
+                    </div>
+                    <div class="grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
+                        <div class="w-32 h-16 bg-gray-200 rounded flex items-center justify-center">
+                            <span class="text-gray-600 font-bold">研究中心B</span>
+                        </div>
+                    </div>
+                    <div class="grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
+                        <div class="w-32 h-16 bg-gray-200 rounded flex items-center justify-center">
+                            <span class="text-gray-600 font-bold">博物馆C</span>
+                        </div>
+                    </div>
+                    <div class="grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
+                        <div class="w-32 h-16 bg-gray-200 rounded flex items-center justify-center">
+                            <span class="text-gray-600 font-bold">文化局D</span>
+                        </div>
+                    </div>
+                    <div class="grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
+                        <div class="w-32 h-16 bg-gray-200 rounded flex items-center justify-center">
+                            <span class="text-gray-600 font-bold">基金会E</span>
+                        </div>
+                    </div>
+                    <div class="grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
+                        <div class="w-32 h-16 bg-gray-200 rounded flex items-center justify-center">
+                            <span class="text-gray-600 font-bold">侨联F</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <button class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors duration-300 shadow-md">
+                        加入合作计划 <i class="fa fa-handshake-o ml-2" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 注册邀请 -->
+        <section class="py-20 bg-primary relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute inset-0 bg-[url('https://picsum.photos/id/104/1920/1080')] bg-cover bg-center"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-3xl mx-auto text-center text-white">
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold mb-6">加入侨批智能分析平台</h2>
+                    <p class="text-white/80 text-lg mb-8">
+                        注册成为平台用户，探索更多侨批资源，参与侨批文化传承与研究，
+                        体验AI技术带来的全新研究方式
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="px-8 py-3 bg-accent text-primary font-medium rounded-lg hover:bg-accent/90 transition-all duration-300 shadow-lg pulse-animation">
+                            立即注册 <i class="fa fa-user-plus ml-2" aria-hidden="true"></i>
+                        </button>
+                        <button class="px-8 py-3 bg-white/10 backdrop-blur-sm text-white border border-white/30 font-medium rounded-lg hover:bg-white/20 transition-all duration-300">
+                            了解会员权益 <i class="fa fa-info-circle ml-2" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- 用户评价轮播 -->
+                    <div class="mt-16">
+                        <h3 class="text-xl font-bold mb-8">用户的声音</h3>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-left">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/id/64/100/100" alt="用户头像" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <div class="font-bold">张明教授</div>
+                                    <div class="text-sm text-white/80">厦门大学历史系</div>
+                                </div>
+                            </div>
+                            <p class="italic mb-4">
+                                "这个平台彻底改变了我的研究方式。以前需要花费数周时间整理的侨批文献，
+                                现在通过AI识别和分析，几小时就能完成。社区功能也让我能与其他研究者交流，
+                                获得了许多新的研究视角。"
+                            </p>
+                            <div class="text-accent">
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fa fa-envelope-o text-accent text-2xl" aria-hidden="true"></i>
+                        <span class="text-xl font-serif font-bold">侨批智能分析平台</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        利用人工智能技术，数字化传承侨批文化遗产，
+                        连接历史与未来，促进侨批研究与教育。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors duration-200">
+                            <i class="fa fa-weibo text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors duration-200">
+                            <i class="fa fa-wechat text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors duration-200">
+                            <i class="fa fa-youtube-play text-xl" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors duration-200">
+                            <i class="fa fa-github text-xl" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">平台功能</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">侨批识别</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">翻译标注</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">智能检索</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">AI分析</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">社区交流</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">资源中心</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">侨批数据库</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">研究论文</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">教育资源</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">互动学习</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">活动日历</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">联系我们</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-accent mt-1 mr-3" aria-hidden="true"></i>
+                            <span class="text-gray-400">福建省厦门市集美区侨英街道</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-accent mr-3" aria-hidden="true"></i>
+                            <span class="text-gray-400">+86 592-1234567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-accent mr-3" aria-hidden="true"></i>
+                            <span class="text-gray-400">contact@qiaopi-platform.org</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-6">
+                        <h4 class="text-sm font-medium mb-3">订阅最新资讯</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-dark">
+                            <button class="bg-accent text-primary px-4 py-2 rounded-r-lg hover:bg-accent/90 transition-colors duration-200">
+                                <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                        &copy; 2023 侨批智能分析平台 版权所有 | 闽ICP备12345678号
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors duration-200">隐私政策</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors duration-200">使用条款</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors duration-200">帮助中心</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 侨批查询结果弹窗 -->
+    <div id="qiaopi-modal" class="fixed inset-0 bg-black/60 hidden z-[60]">
+        <div class="h-full w-full flex items-center justify-center p-4">
+            <div class="bg-white w-full max-w-5xl max-h-[90vh] rounded-xl shadow-xl overflow-hidden flex flex-col">
+                <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-bold text-primary">侨批图片查询结果</h3>
+                    <button id="qiaopi-modal-close" class="text-gray-500 hover:text-gray-700 text-2xl leading-none" aria-label="关闭弹窗">&times;</button>
+                </div>
+                <div class="px-5 py-3 text-sm text-gray-500 border-b border-gray-100">
+                    查询年代：<span id="qiaopi-modal-year">-</span>
+                </div>
+                <div id="qiaopi-modal-content" class="p-5 overflow-y-auto">
+                    <div id="qiaopi-modal-loading" class="hidden text-center text-gray-500 py-10">
+                        <i class="fa fa-spinner fa-spin mr-2" aria-hidden="true"></i>正在加载图片...
+                    </div>
+                    <div id="qiaopi-modal-empty" class="hidden text-center text-gray-500 py-10">
+                        未查询到该年代的侨批图片
+                    </div>
+                    <div id="qiaopi-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

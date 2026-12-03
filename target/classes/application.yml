@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/qiaopi?serverTimezone=GMT%2B8&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: 1414sql
+# OCR 百度 API 配置
+ocr:
+  baidu:
+    api-key: ${OCR_BAIDU_API_KEY:thaQ6xQvpupjtVQfqUziYzi6}
+    secret-key: ${OCR_BAIDU_SECRET_KEY:bZsDB9rNwZCa16UEBHUjug8U1HNqbU08}
+    url: https://aip.baidubce.com/rest/2.0/ocr/v1/accurate_basic
+    token-url: https://aip.baidubce.com/oauth/2.0/token
+
+# 聚合数据 繁简转换 API 配置
+convert:
+  juhe:
+    api-key: ${CONVERT_JUHE_API_KEY:979719f0f09f2e8beb7d12c03fd4fa7b}
+    url: http://japi.juhe.cn/charconvert/change.from
+
+# DeepSeek API 配置
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:sk-70552300194c4bb5874355df8d337b97}
+  url: https://api.deepseek.com/chat/completions
+  model: deepseek-chat
+
+logging:
+  level:
+    com.qiaopi: debug
+
+# Actuator 健康检查
+# CORS 允许的前端域名
+cors:
+  allowed-origins: "https://qingma.de5.net,http://127.0.0.1:*,http://192.168.*:*,http://10.*:*"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
